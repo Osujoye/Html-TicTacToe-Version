@@ -1,0 +1,70 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: black;
+  text-align: center;
+  background: linear-gradient(to bottom, #87ceeb, white);
+  background-repeat: no-repeat;
+  height: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+h1 {
+  font-size: 60px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.board {
+  background-color: white;
+  display: grid;
+  grid-template-columns: repeat(3, 150px);
+  grid-template-rows: repeat(3, 150px);
+  border: 2px solid #333;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  gap: 0;
+  box-shadow: 0 4px rgba(0, 0, 0, 0.2);
+}
+
+.cell {
+  font-size: 124px;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.3 ease;
+}
+
+.cell:hover {
+  background-color: #f0f0f0;
+}
+
+.cell:not(:nth-child(3n)) {
+  border-right: 3px solid #333;
+}
+.cell:nth-child(-n + 6):not(:nth-child(n + 7)) {
+  border-bottom: 3px solid #333;
+}
+
+#status {
+  font-size: 32px;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+#resetbtn {
+  padding: 15px 30px;
+  font-size: 20px;
+  cursor: pointer;
+  background-color: #333;
+  color: white;
+  border-radius: 20px;
+  border: #f0f0f0;
+}
